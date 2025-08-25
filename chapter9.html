@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analog Clock</title>
+    <style>
+   /* General body styling to center the clock */
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    font-family: sans-serif;
+}
+
+/* The main clock container */
+.clock {
+    width: 300px;
+    height: 300px;
+    background-color: white;
+    border-radius: 50%; /* Makes it a circle */
+    border: 10px solid #333;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* The small dot in the very center */
+.center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 15px;
+    height: 15px;
+    background-color: #333;
+    border-radius: 50%;
+    z-index: 10; /* Ensures it's on top of the hands */
+}
+
+/* Base styling for all three hands */
+.hand {
+    position: absolute;
+    bottom: 50%; /* Aligns the base of the hand with the center */
+    left: 50%;
+    background-color: #333;
+    border-radius: 5px;
+    /* Sets the rotation point to the bottom center */
+    transform-origin: bottom;
+    /* Starts hands pointing up (to 12) */
+    transform: translateX(-50%) rotate(0deg);
+}
+
+/* Specific styles for each hand */
+.hour-hand {
+    width: 8px;
+    height: 80px;
+}
+
+.minute-hand {
+    width: 6px;
+    height: 110px;
+}
+
+.second-hand {
+    width: 3px;
+    height: 120px;
+    background-color: #e74c3c; /* Red color for the second hand */
+}
+
+/* Styling for the numbers on the clock face */
+.number {
+    --rotation: 0; /* Custom property for rotation */
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    transform: rotate(var(--rotation));
+}
+
+.number span {
+    display: inline-block;
+    padding-top: 15px; /* Pushes number away from the center */
+    /* Counter-rotates the text to keep it upright */
+    transform: rotate(calc(-1 * var(--rotation)));
+}
+
+/* Positioning each number around the clock face */
+.number-1 { --rotation: 30deg; }
+.number-2 { --rotation: 60deg; }
+.number-3 { --rotation: 90deg; }
+.number-4 { --rotation: 120deg; }
+.number-5 { --rotation: 150deg; }
+.number-6 { --rotation: 180deg; }
+.number-7 { --rotation: 210deg; }
+.number-8 { --rotation: 240deg; }
+.number-9 { --rotation: 270deg; }
+.number-10 { --rotation: 300deg; }
+.number-11 { --rotation: 330deg; }
+.number-12 { --rotation: 360deg; }
+</style>
+</head>
+<body>
+
+    <div class="clock">
+        <div class="center-dot"></div>
+        <div class="hand hour-hand" id="hour-hand"></div>
+        <div class="hand minute-hand" id="minute-hand"></div>
+        <div class="hand second-hand" id="second-hand"></div>
+        <div class="number number-1"><span>1</span></div>
+        <div class="number number-2"><span>2</span></div>
+        <div class="number number-3"><span>3</span></div>
+        <div class="number number-4"><span>4</span></div>
+        <div class="number number-5"><span>5</span></div>
+        <div class="number number-6"><span>6</span></div>
+        <div class="number number-7"><span>7</span></div>
+        <div class="number number-8"><span>8</span></div>
+        <div class="number number-9"><span>9</span></div>
+        <div class="number number-10"><span>10</span></div>
+        <div class="number number-11"><span>11</span></div>
+        <div class="number number-12"><span>12</span></div>
+    </div>
+
+    <script>
+      // Get references to the clock hand elements
+const hourHand = document.getElementById('hour-hand');
+const minuteHand = document.getElementById('minute-hand');
+const secondHand = document.getElementById('second-hand');
+
+/**
+ * A function to set the rotation of the clock hands based on the current time.
+ */
+function setClock() {
+    // Get the current date and time
+    const now = new Date();
+
+    // Calculate the rotation for the second hand
+    // 60 seconds in a circle (360 degrees) -> 6 degrees per second
+    const seconds = now.getSeconds();
+    const secondsRotation = seconds * 6;
+
+    // Calculate the rotation for the minute hand
+    // 60 minutes in a circle -> 6 degrees per minute
+    // Plus, a fraction of a minute's rotation based on the current second
+    const minutes = now.getMinutes();
+    const minutesRotation = (minutes * 6) + (seconds * 0.1);
+
+    // Calculate the rotation for the hour hand
+    // 12 hours in a circle -> 30 degrees per hour
+    // Plus, a fraction of an hour's rotation based on the current minute
+    const hours = now.getHours();
+    const hoursRotation = (hours % 12 * 30) + (minutes * 0.5);
+
+    // Apply the rotation to each hand using CSS transform
+    // Note: The initial translateX(-50%) from the CSS is preserved
+    secondHand.style.transform = `translateX(-50%) rotate(${secondsRotation}deg)`;
+    minuteHand.style.transform = `translateX(-50%) rotate(${minutesRotation}deg)`;
+    hourHand.style.transform = `translateX(-50%) rotate(${hoursRotation}deg)`;
+}
+
+// Run the setClock function every second (1000 milliseconds)
+setInterval(setClock, 1000);
+
+// Run the function once immediately on page load to prevent a 1-second delay
+setClock();
+    </script>
+</body>
+</html>
